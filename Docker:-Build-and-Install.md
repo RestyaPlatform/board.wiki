@@ -1,11 +1,16 @@
 # Docker
 
 ## Build the image
-You have to run following commands to produce the required docker image file:
+Following steps are required to build the docker image:
+1. Build the necessary zip-file for docker. Will be done via grunt tasks. (Commands `grunt build:docker`)
+2. Build the docker image with the provided Dockerfile. (Commands `docker build -t restyaplatform/restyaboard .`)
 
-1. `grunt build:docker`: This will produced the necessary zip file of restyaboard which will be used in the generation of the docker images.
-2. `docker build -t docker-hub-name/restyaboard:0.63 .`: Builds the image file and the tag the created image as `docker-hub-name/restyaboard:0.63`
-3. Login in docker hub via shell and push the image `docker push docker-hub-name/restyaboard:0.63`. This will upload all layers to docker hub. 
+The steps are concatenated via a npm script (check package.json). The `grunt-cli` have to be installed in first place.
+Then you can run `npm run docker:fullbuild`
+
+### Publish image
+To publish the image you have to use the CLI of docker. 
+Check [HERE](https://docs.docker.com/docker-cloud/builds/push-images/)
 
 
 ## Install
@@ -16,32 +21,34 @@ To easily startup the application you can use following compose:
 
 ```
 version: '2'
+volumes:
+  restyaboard_db:
+    driver: local
+  restyaboard_media:
+    driver: local
 services:
   restyaboard:
-    image: docker-hub-user/restyaboard:0.63
-    volumes:
-       - /var/opt/restya/media:/usr/share/nginx/html/media
+    image: restyaplatform/restyaboard:dev
     environment:
-      - POSTGRES_HOST=postgres
-      - POSTGRES_USER=admin
-      - POSTGRES_PASSWORD=admin
-      - POSTGRES_DB=restyaboard
-      - SMTP_DOMAIN=domain
-      - SMTP_USERNAME=user
-      - SMTP_PASSWORD=pass
-      - SMTP_SERVER=server
-      - SMTP_PORT=465
-      - TZ=Etc/UTC
-    depends_on:
-      - postgres
-    restart: always
-
+      POSTGRES_DB: restyaboard
+      POSTGRES_HOST: postgres
+      POSTGRES_PASSWORD: admin
+      POSTGRES_USER: admin
+      SMTP_DOMAIN: domain
+      SMTP_USERNAME: user
+      SMTP_PASSWORD: pass
+      SMTP_SERVER: server
+      SMTP_PORT: 465
+      TZ: Etc/UTC
+    volumes:
+    - restyaboard_media:/usr/share/nginx/html/media
   postgres:
     image: postgres:9-alpine
     environment:
-      - POSTGRES_HOST=postgres
-      - POSTGRES_USER=admin
-      - POSTGRES_PASSWORD=admin
-      - POSTGRES_DB=restyaboard
-    restart: always
+      POSTGRES_DB: restyaboard
+      POSTGRES_HOST: postgres
+      POSTGRES_PASSWORD: admin
+      POSTGRES_USER: admin
+    volumes:
+    - restyaboard_db:/var/lib/postgresql/data
 ```
