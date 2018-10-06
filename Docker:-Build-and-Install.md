@@ -44,6 +44,8 @@ services:
       TZ: Etc/UTC
     volumes:
     - restyaboard_media:/usr/share/nginx/html/media
+    ports:
+    - "8081:80"
   postgres:
     image: postgres:9-alpine
     environment:
