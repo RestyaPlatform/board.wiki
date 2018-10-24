@@ -1,0 +1,5 @@
+* Please click the link [Restyaboard Install in Windows](http://restya.com/board/docs/windows) for documentation about the installation of restyaboard in the Windows using XAMPP server 
+* Please click the link [Restyaboard Install in Windows](https://restya.com/board/docs/windows-iis) for documentation about the installation of restyaboard in the Windows using IIS server 
+* Please click the link [Restyaboard Install in Windows](https://restya.com/board/docs/manual-installation-windows-wpn-xm) for documentation about the installation of restyaboard in the Windows using WPN-XM server 
+* Please click the link [Restyaboard Install in Ubuntu using Restyaboard shell script file](https://restya.com/board/docs/installation-in-ubuntu-using-shell-script/) for documentation about the installation of restyaboard in the Ubuntu with nginx server by using restyaboard shell script file 
+* Please click the link [Restyaboard Install in CentOS using Restyaboard shell script file](https://restya.com/board/docs/installation-in-centos-using-shell-script/) for documentation about the installation of restyaboard in the CentOS with nginx server by using restyaboard shell script file 
