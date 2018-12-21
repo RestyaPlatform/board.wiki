@@ -57,7 +57,7 @@ services:
     - restyaboard_db:/var/lib/postgresql/data
 ```
 
-Then just run `docker-compose up -d` and everything will startup (`docker-compose down` for removing everyhing).
+Then just run `docker-compose up -d` and everything will startup (`docker-compose down` for removing everything).
 
 ### Via docker run
 
