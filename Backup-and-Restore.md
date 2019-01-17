@@ -1,3 +1,3 @@
-* We have added the information about the backup and restore all data.
+# How to backup and restore Restyaboard?
 
-  * Please see the documentation for backup and restore at https://restya.com/board/docs/backup-and-restore
+Please refer the documentation for [backup and restore](https://restya.com/board/docs/backup-and-restore)
